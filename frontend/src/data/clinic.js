@@ -24,7 +24,7 @@ export const dentists = [
     experience: '12 yrs experience',
     focus: 'Root Canal & Implants',
     bio: 'Chief Dental Surgeon at SmileCare. Dr. Kaur specialises in painless root canals and dental implants, and has restored smiles for over a decade in Mohali.',
-    photo: '/api/images/dr-simran-kaur.jpg',
+    photo: '/images/dr-simran-kaur.jpg',
   },
   {
     name: 'Dr. Arjun Mehta',
@@ -52,11 +52,11 @@ export const testimonials = [
 ];
 
 export const galleryImages = [
-  { src: '/api/images/gallery-chair.jpg', alt: 'Modern dental chair at SmileCare clinic' },
+  { src: '/images/gallery-chair.jpg', alt: 'Modern dental chair at SmileCare clinic' },
   { src: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&q=80&auto=format&fit=crop', alt: 'Dentist examining a patient' },
   { src: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80&auto=format&fit=crop', alt: 'Smiling patient after dental treatment' },
   { src: 'https://images.unsplash.com/photo-1609840112855-9ab5ad7d2549?w=900&q=80&auto=format&fit=crop', alt: 'Dental clinic interior' },
 ];
 
 export const heroImage = 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&q=80&auto=format&fit=crop';
-export const aboutImage = '/api/images/gallery-chair.jpg';
+export const aboutImage = '/images/gallery-chair.jpg';
