@@ -1,4 +1,5 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { connectDB, getDbMode } = require('./config/db');
@@ -9,6 +10,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/images', express.static(path.join(__dirname, 'public', 'images')));
 
 let dbPromise;
 function ensureDb() {
