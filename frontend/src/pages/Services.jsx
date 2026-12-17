@@ -21,13 +21,18 @@ export default function Services() {
           <section key={s.slug} id={s.slug} className={`border border-slate-200 rounded-2xl p-6 sm:p-8 grid lg:grid-cols-3 gap-6 ${i % 2 === 1 ? 'bg-softblue/60' : 'bg-white'}`}>
             <div className="lg:col-span-2">
               <p className="text-xs font-semibold tracking-wide text-teal uppercase">Treatment {i + 1} of {services.length}</p>
-              <h2 className="mt-2 font-display font-bold text-2xl text-ink">{s.name}</h2>
+              <h2 className="mt-2 font-display font-bold text-2xl text-ink">
+                <Link to={`/services/${s.slug}`} className="hover:text-teal transition-colors">{s.name}</Link>
+              </h2>
               <p className="mt-3 text-slate-600 leading-relaxed">{s.description}</p>
               <ul className="mt-4 grid sm:grid-cols-2 gap-2">
                 {s.benefits.map((b) => (
                   <li key={b} className="flex gap-2 text-sm text-slate-700"><Check className="w-4 h-4 text-teal shrink-0 mt-0.5" /> {b}</li>
                 ))}
               </ul>
+              <Link to={`/services/${s.slug}`} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:underline">
+                View dedicated {s.name} page &amp; patient reviews →
+              </Link>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6 h-fit">
               <p className="text-sm text-slate-500">Starting from</p>

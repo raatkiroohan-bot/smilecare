@@ -5,6 +5,7 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Services from './pages/Services.jsx';
+import ServiceDetail from './pages/ServiceDetail.jsx';
 import About from './pages/About.jsx';
 import BookAppointment from './pages/BookAppointment.jsx';
 import AppointmentSuccess from './pages/AppointmentSuccess.jsx';
@@ -26,6 +27,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/book-appointment" element={<BookAppointment />} />
           <Route path="/appointment-success/:leadId" element={<AppointmentSuccess />} />
