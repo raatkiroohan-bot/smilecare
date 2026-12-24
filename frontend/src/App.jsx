@@ -30,6 +30,7 @@ export default function App() {
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/book-appointment" element={<BookAppointment />} />
+          <Route path="/appointment-success" element={<AppointmentSuccess />} />
           <Route path="/appointment-success/:leadId" element={<AppointmentSuccess />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />

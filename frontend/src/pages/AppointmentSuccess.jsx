@@ -1,19 +1,42 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useLocation, useParams, Link } from 'react-router-dom';
 import { CheckCircle2, Phone, MessageCircle, CalendarCheck, Loader2 } from 'lucide-react';
 import { getAppointment } from '../services/api.js';
 import { clinic, DEMO_NOTE } from '../data/clinic.js';
 import { fallbackServices } from '../data/fallbackServices.js';
 
+function getStoredLead() {
+  try {
+    const raw = sessionStorage.getItem('lastAppointmentLead');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function AppointmentSuccess() {
+  const location = useLocation();
   const { leadId } = useParams();
-  const [lead, setLead] = useState(null);
+  const initialLead = location.state?.lead || (!leadId ? getStoredLead() : null);
+  const [lead, setLead] = useState(initialLead);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    getAppointment(leadId)
-      .then(setLead)
-      .catch(() => setError('We could not load your appointment details. Please call the clinic with your booking reference.'));
+    const targetId = leadId || initialLead?.leadId;
+    if (!targetId) {
+      setError('We could not load your appointment details. Please call the clinic with your booking reference.');
+      return;
+    }
+    getAppointment(targetId)
+      .then((fresh) => {
+        setLead(fresh);
+        try { sessionStorage.setItem('lastAppointmentLead', JSON.stringify(fresh)); } catch {}
+      })
+      .catch(() => {
+        if (!initialLead) {
+          setError('We could not load your appointment details. Please call the clinic with your booking reference.');
+        }
+      });
   }, [leadId]);
 
   const serviceName = lead ? (fallbackServices.find((s) => s.slug === lead.service)?.name || lead.service) : '';

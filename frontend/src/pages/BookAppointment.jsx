@@ -52,7 +52,8 @@ export default function BookAppointment() {
     setSubmitting(true);
     try {
       const lead = await createAppointment(form);
-      navigate(`/appointment-success/${lead.leadId}`);
+      sessionStorage.setItem('lastAppointmentLead', JSON.stringify(lead));
+      navigate('/appointment-success', { state: { lead } });
     } catch (err) {
       if (err.errors) setErrors(err.errors);
       setSubmitError(err.message || 'Could not book your appointment. Please try again or call us.');
